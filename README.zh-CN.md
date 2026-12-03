@@ -70,18 +70,18 @@ cp -r geo-seo-skills/skills/* ~/.claude/skills/
 
 2026-12-03，11 个 skill 都做了盲测：让 AI 编程 agent 只拿 `SKILL.md` 和测试材料去跑（不给答案），修完后对改动大的再跑一遍。测试材料是两个埋了问题的本地小站、带标准答案的 GA4 / Search Console / 页面清单样例数据，以及一个带版规陷阱的 Reddit 帖子。
 
-| Skill | 测什么 | 1.0 版 | 1.1 版 |
+| Skill | 测什么 | 1.0 版 | 最新版 |
 | --- | --- | --- | --- |
 | `schema-org-graph-builder` | 埋 7 处 `@id` / `sameAs` 问题 | 7/7 | 7/7，并开始查 canonical |
 | `geo-entity-gap-audit` | 埋 9 处（上面 7 处 + 2 处爬虫拦截） | 8/9，漏了防火墙 403；写了不存在的 OpenSEO 工具名 | 9/9 |
 | `robots-ai-crawler-audit` | 2 处爬虫拦截 | 2/2 | 2/2，也查深层页面 |
 | `aeo-answer-index` | 数据集缺作者、缺下载 | 2/2，查普通数据页会多挑错 | 加了适用范围说明，未重测 |
 | `llms-txt-validator` | 埋 8 处 llms.txt 问题 | 8/8，但有 2 处是测试者多看了正文才抓到，照原文会漏软 404 和跳登录 | 照原文就能查出（已重测） |
-| `technical-seo-crawl-budget` | 埋 7 处 | 7/7；写着 ChatGPT Search 用 IndexNow | 事实已改，未重测 |
-| `seo-image-chisel` | 埋 10 处图片和文字问题 | 9.5/10（空 alt 判不了） | 加了信息图 / 装饰图的判断规则，未重测 |
+| `technical-seo-crawl-budget` | 埋 7 处 | 7/7；写着 ChatGPT Search 用 IndexNow | 1.2：7/7；不再叫人用 `noindex` 省抓取预算；未翻译页不会被改成指向自己的 canonical（已重测） |
+| `seo-image-chisel` | 埋 10 处图片和文字问题 | 9.5/10（空 alt 判不了） | 1.2：10/10，空 alt 默认按信息图判；格式只认文件字节；会查放大糊图（已重测） |
 | `ga4-chatgpt-ai-traffic` | GA4 来源导出，答案 327 个会话 | 算错：按匹配方式不同得 322 或 357 | 327 / 250 / 36，完全一致（已重测） |
-| `gsc-genai-branded-halo` | Search Console 导出 | 数字对；导出格式写错，「5–8 倍」无出处 | 导出格式和接口限制已改，未重测 |
-| `seo-content-factory-audit` | 8 个页面 + 2 个新选题 | 10 个裁决对 9 个；裁决没有先后顺序 | 加了先后顺序和按意图判断抢词，未重测 |
+| `gsc-genai-branded-halo` | Search Console 导出 | 数字对；导出格式写错，「5–8 倍」无出处 | 1.2：数字对；能筛出那 2 个零点击页（改用全站 CTR，不用中位数）；兜底正则和原生分类完全一致（已重测） |
+| `seo-content-factory-audit` | 8 个页面 + 2 个新选题 | 10 个裁决对 9 个；裁决没有先后顺序 | 1.2：10/10；引用研究写明真实样本（6 对 40 个提示词）（已重测） |
 | `reddit-ai-visibility-playbook` | 带版规陷阱的帖子 | 照字面做会把无关产品塞进去、无视 AI 内容禁令 | 加了「相关性和版规」关卡，照字面做也不再推销（已重测） |
 
 需要真去问 AI、或要登录第三方平台的步骤不在测试里。测试材料是我们自己做的、样本小，数字只当自检，不当基准。改动见 [CHANGELOG.md](./CHANGELOG.md)。

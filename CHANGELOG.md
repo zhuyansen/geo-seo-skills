@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — 2026-12-03
+
+The four skills that 1.1.0 fixed without a re-run were run blind again, fixed, and run once more (scores in the README's Testing Status).
+
+- **technical-seo-crawl-budget**: retire thin pages with `404`/`410` or `301`, not `noindex` (Google's crawl-budget guide says `noindex` does not save crawling) and note that crawl budget matters mainly for very large sites; an untranslated fallback keeps its canonical on the original and leaves the sitemap and `hreflang`; failing sitemap URLs are removed or fixed, with redirects and internal links updated; JSON-LD is not an indexing requirement; real `404` status fix beyond Next.js; ChatGPT Search crawls with `OAI-SearchBot`.
+- **seo-image-chisel**: real format from file bytes only (a mismatched `Content-Type` is its own bug); lossless PNG allowed for small charts; a short answer that carries its number passes; check images are not upscaled; open the image instead of judging by filename; when an image's role is unclear, treat it as informative or ask; hero chosen after gate 1; house limits labelled.
+- **gsc-genai-branded-halo**: zero-click pages are flagged against half the site-wide CTR, not a median; growth reported with and without branded queries that are new this period; a single-period export is not a trend.
+- **seo-content-factory-audit**: the citation study states its real base (56% of ChatGPT answers on 6 prompts vs none on 40, data not published); striking distance is 4.5–20 everywhere; survivor and blocked-topic rows in `plan.csv`; `internal_links` means inbound; `@graph` is our convention, not a validity rule; sameness thresholds and the 60-day cooldown labelled as house defaults.
+
 ## 1.1.0 — 2026-12-03
 
 Four skills were run blind against a local test site with 12 planted problems; these fixes come from what the runs exposed (details in the README's Testing Status).

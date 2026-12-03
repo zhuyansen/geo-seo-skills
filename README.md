@@ -71,18 +71,18 @@ cp -r geo-seo-skills/skills/* ~/.claude/skills/
 
 On 2026-12-03 every skill was run blind by an AI coding agent, given only the SKILL.md and its test material (never the answer key), then fixed and re-run where the fix changed behaviour. Test material: two small local sites with planted problems, sample GA4 / Search Console / content-inventory exports with known answers, and a Reddit thread with rule traps.
 
-| Skill | Test | v1.0 | v1.1 |
+| Skill | Test | v1.0 | Latest |
 | --- | --- | --- | --- |
 | `schema-org-graph-builder` | 7 planted `@id` / `sameAs` problems | 7/7 | 7/7, also checks canonicals |
 | `geo-entity-gap-audit` | 9 planted problems (the 7 above + 2 crawler blocks) | 8/9, missed a firewall 403; named OpenSEO tools that do not exist | 9/9 |
 | `robots-ai-crawler-audit` | 2 crawler blocks | 2/2 | 2/2, probes deep pages too |
 | `aeo-answer-index` | dataset without creator / download | 2/2, over-flags ordinary data pages | scope note added, not re-run |
 | `llms-txt-validator` | 8 planted llms.txt problems | 8/8 only because the tester read page bodies; as written it missed a soft 404 and a login redirect | catches both as written (re-run) |
-| `technical-seo-crawl-budget` | 7 planted problems | 7/7; claimed ChatGPT Search uses IndexNow | facts corrected, not re-run |
-| `seo-image-chisel` | 10 planted image / prose problems | 9.5/10 (could not judge an empty alt) | informative vs decorative rule added, not re-run |
+| `technical-seo-crawl-budget` | 7 planted problems | 7/7; claimed ChatGPT Search uses IndexNow | 1.2: 7/7; no longer says to `noindex` pages to save crawl budget; untranslated pages are not made self-canonical (re-run) |
+| `seo-image-chisel` | 10 planted image / prose problems | 9.5/10 (could not judge an empty alt) | 1.2: 10/10, the empty alt is now judged informative by default; format from file bytes only; flags upscaled images (re-run) |
 | `ga4-chatgpt-ai-traffic` | GA4 source export, answer 327 sessions | wrong: 322 or 357 depending on match mode | 327 / 250 / 36, exact (re-run) |
-| `gsc-genai-branded-halo` | Search Console exports | numbers right; wrong export format, unsourced 5–8x | export format and API limits corrected, not re-run |
-| `seo-content-factory-audit` | 8-URL inventory + 2 planned topics | 9/10 verdicts; no precedence between verdicts | precedence and intent rule added, not re-run |
+| `gsc-genai-branded-halo` | Search Console exports | numbers right; wrong export format, unsourced 5–8x | 1.2: numbers right; flags the 2 zero-click pages (site-wide CTR instead of a median); fallback regex matches the native classification exactly (re-run) |
+| `seo-content-factory-audit` | 8-URL inventory + 2 planned topics | 9/10 verdicts; no precedence between verdicts | 1.2: 10/10; the citation study is stated with its real base (6 vs 40 prompts) (re-run) |
 | `reddit-ai-visibility-playbook` | thread with rule traps | followed literally it pushed an unrelated product and ignored the AI-content ban | relevance and rules gate added; followed literally it now posts nothing promotional (re-run) |
 
 Steps that need live AI engines or logged-in third-party profiles were not part of the tests. The test material is small and built by us, so treat these numbers as a sanity check, not a benchmark. See [CHANGELOG.md](./CHANGELOG.md).
