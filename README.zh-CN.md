@@ -6,7 +6,7 @@
 
 [English](./README.md) | 简体中文
 
-由 **Jason Zhu（祝彦森）** 基于真实出海 SaaS 站点的做法、4 引擎 AI 推荐月榜与 OpenSEO MCP 工作流沉淀的 **11 套 MIT 开源 `SKILL.md` 实战规范**（其中 4 套在埋了问题的测试站上实测过，见[实测情况](#实测情况)），开箱适配 **Claude Code**、**Cursor**、**Codex CLI** 与 **Windsurf**。
+由 **Jason Zhu（祝彦森）** 基于真实出海 SaaS 站点的做法、4 引擎 AI 推荐月榜与 OpenSEO MCP 工作流沉淀的 **11 套 MIT 开源 `SKILL.md` 实战规范**（11 套都在埋了问题的测试站和样例数据上盲测过，见[实测情况](#实测情况)），开箱适配 **Claude Code**、**Cursor**、**Codex CLI** 与 **Windsurf**。
 
 覆盖：知识图谱实体缺口诊断、`llms.txt` 校验、AI 爬虫 `robots.txt` 审计、Schema.org `@graph`、多引擎 AEO 推荐月榜、GA4 ChatGPT 流量归因、GSC 品牌词光环效应、Reddit GEO、技术 SEO 抓取预算与图片 SEO 剪枝。
 
@@ -68,16 +68,23 @@ cp -r geo-seo-skills/skills/* ~/.claude/skills/
 
 ## 实测情况
 
-2026-12-03，我们在本地搭了一个 8 页的测试站，故意埋了 12 处实体和爬虫问题，让 AI 编程 agent 只拿 `SKILL.md` 和网址去跑（不给答案），修完再重跑一遍：
+2026-12-03，11 个 skill 都做了盲测：让 AI 编程 agent 只拿 `SKILL.md` 和测试材料去跑（不给答案），修完后对改动大的再跑一遍。测试材料是两个埋了问题的本地小站、带标准答案的 GA4 / Search Console / 页面清单样例数据，以及一个带版规陷阱的 Reddit 帖子。
 
-| Skill | 范围内埋的问题 | 1.0 版 | 1.1 版 |
+| Skill | 测什么 | 1.0 版 | 1.1 版 |
 | --- | --- | --- | --- |
-| `schema-org-graph-builder` | 7 处（`@id` 引用断了、同一实体两个 `@id`、人和公司共用 `@id`、`sameAs` 里放了 DOI、代码仓库和死链） | 7/7 | 7/7，并开始查 canonical |
-| `geo-entity-gap-audit` | 9 处（上面 7 处 + `robots.txt` 拦了 OAI-SearchBot + 防火墙对 PerplexityBot 返回 403） | 8/9，漏了防火墙拦截；写了不存在的 OpenSEO 工具名 | 9/9 |
-| `robots-ai-crawler-audit` | 2 处（两处爬虫拦截） | 2/2 | 2/2，也查深层页面 |
-| `aeo-answer-index` | 2 处（数据集缺作者、缺下载） | 2/2，但查普通数据页会多挑错 | 加了适用范围说明，未重测 |
+| `schema-org-graph-builder` | 埋 7 处 `@id` / `sameAs` 问题 | 7/7 | 7/7，并开始查 canonical |
+| `geo-entity-gap-audit` | 埋 9 处（上面 7 处 + 2 处爬虫拦截） | 8/9，漏了防火墙 403；写了不存在的 OpenSEO 工具名 | 9/9 |
+| `robots-ai-crawler-audit` | 2 处爬虫拦截 | 2/2 | 2/2，也查深层页面 |
+| `aeo-answer-index` | 数据集缺作者、缺下载 | 2/2，查普通数据页会多挑错 | 加了适用范围说明，未重测 |
+| `llms-txt-validator` | 埋 8 处 llms.txt 问题 | 8/8，但有 2 处是测试者多看了正文才抓到，照原文会漏软 404 和跳登录 | 照原文就能查出（已重测） |
+| `technical-seo-crawl-budget` | 埋 7 处 | 7/7；写着 ChatGPT Search 用 IndexNow | 事实已改，未重测 |
+| `seo-image-chisel` | 埋 10 处图片和文字问题 | 9.5/10（空 alt 判不了） | 加了信息图 / 装饰图的判断规则，未重测 |
+| `ga4-chatgpt-ai-traffic` | GA4 来源导出，答案 327 个会话 | 算错：按匹配方式不同得 322 或 357 | 327 / 250 / 36，完全一致（已重测） |
+| `gsc-genai-branded-halo` | Search Console 导出 | 数字对；导出格式写错，「5–8 倍」无出处 | 导出格式和接口限制已改，未重测 |
+| `seo-content-factory-audit` | 8 个页面 + 2 个新选题 | 10 个裁决对 9 个；裁决没有先后顺序 | 加了先后顺序和按意图判断抢词，未重测 |
+| `reddit-ai-visibility-playbook` | 带版规陷阱的帖子 | 照字面做会把无关产品塞进去、无视 AI 内容禁令 | 加了「相关性和版规」关卡，照字面做也不再推销（已重测） |
 
-另外 7 个 skill **还没有**这样测过。需要真去问 AI、或要登录第三方平台的步骤不在这次测试里。测试站是我们自己搭的、样本小，数字只当自检，不当基准。改动见 [CHANGELOG.md](./CHANGELOG.md)。
+需要真去问 AI、或要登录第三方平台的步骤不在测试里。测试材料是我们自己做的、样本小，数字只当自检，不当基准。改动见 [CHANGELOG.md](./CHANGELOG.md)。
 
 ---
 

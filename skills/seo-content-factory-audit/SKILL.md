@@ -1,7 +1,7 @@
 ---
 name: seo-content-factory-audit
 description: Run a disciplined, file-based SEO & GEO content factory with deterministic CSV handoffs (brief.md -> inventory.csv -> technical.csv -> plan.csv -> links.csv), anti-cannibalization KEEP/IMPROVE/MERGE/CREATE/CUT/FROZEN_HOLD verdicts, a 7-check single-page gate, a Cross-Page Sameness Test against Scaled Content Abuse, and a 60-day edit cooldown.
-version: 1.0.0
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -16,7 +16,7 @@ Backed by our empirical panel of 657 live AI answers (47 unbranded prompts): pag
 ---
 
 ## Cost & Thinking-Budget Routing (Prompt Caching Economics)
-Long-context models (e.g., Gemini 4 Neon 1M context at $3/1M input and $0.15/1M cached input — 95% discount) only stay cheap when you keep a stable reusable prefix (`brief.md` + CSV handoff files) instead of restarting chats from zero.
+Long-context models with prompt caching charge much less for cached input than for fresh input (check your provider's current prices), so they only stay cheap when you keep a stable reusable prefix (`brief.md` + CSV handoff files) instead of restarting chats from zero.
 - **Station 1a/1b (Inventory + Technical crawl):** `low` thinking budget.
 - **Monday 1-hour GSC/GEO loop:** `medium` thinking budget.
 - **Station 3a/3b (Improve / Create drafting):** `high` thinking budget.
@@ -29,7 +29,7 @@ Before touching any URL, create `brief.md` in the project root with 5 short bloc
 1. **ICP & Buying Triggers:** Who buys, what breaks right before they search, and what makes them distrust generic advice.
 2. **Original Proof Inventory (NON-NEGOTIABLE):** Concrete first-party data, live benchmarks, error logs, fee tables, code repos, or customer tear-downs that top-3 Google results do **not** have. *If Question #2 is empty, stop — a content factory without original proof only manufactures spam.*
 3. **Entity & Author Ground Truth:** Canonical `@id` (`Person` + `Organization`), author bio, and verified external profiles.
-4. **Frozen Pages & Cooldown Policy:** List all URLs under active controlled experiments or edited within the last **60 days** (do not re-edit weekly or you reset Google's measurement window).
+4. **Frozen Pages & Cooldown Policy:** List all URLs under active controlled experiments or edited within the last **60 days** (re-editing weekly makes it impossible to tell which change caused a ranking or citation move).
 5. **House Style & Forbidden Filler:** Exact tone rules and banned AI clichés.
 
 ---
@@ -42,18 +42,18 @@ Never let the model guess traffic, rankings, or live SERPs. Pull ground truth fr
 ---
 
 ## Station 2a & 2b: Verdict Engine (`topics.csv` -> `plan.csv`)
-Assign **strictly ONE verdict per URL** in `plan.csv`:
+Assign **strictly ONE verdict per URL** in `plan.csv` (columns: `url, verdict, trigger, batch, thaw_date, action`). When a URL matches several triggers, the first match in this order wins: **FROZEN_HOLD > CUT > MERGE > IMPROVE > KEEP**.
 
 | Verdict | Trigger Criteria | Execution Rule |
 | :--- | :--- | :--- |
 | **`FROZEN_HOLD`** | Matches active `frozen-pages` experiment guard OR edited `< 60 days` ago | **Hard lock.** Never edit until thaw date. |
-| **`IMPROVE`** | Striking-distance (`pos 4.5–20`), high impressions / low CTR (`>=100 impr, CTR < 2.5%`), orphan page, missing schema/H1, or thin `<350w` with real demand | **Run FIRST** in batches of **10 URLs** (`IMPROVE-B1`, `IMPROVE-B2`...). |
-| **`MERGE`** | Duplicate `contentHash`, shared `top_query`, or overlapping title stem across `>=2` URLs | Keep strongest canonical URL; consolidate unique proof & `301` weaker siblings. |
+| **`IMPROVE`** | Striking-distance (`pos 4.5–20`), high impressions / low CTR (`>=100 impr, CTR < 2.5%`), or, for pages with real demand (`>=20 impr`), an orphan page, missing schema/H1, or thin `<350w` | **Run FIRST** in batches of **10 URLs** (`IMPROVE-B1`, `IMPROVE-B2`...). |
+| **`MERGE`** | Identical main content (same hash of the body text), shared `top_query`, or titles sharing the same multi-word stem for the same intent across `>=2` URLs (one shared word such as "pricing" does not count) | Keep strongest canonical URL; consolidate unique proof & `301` weaker siblings. |
 | **`CUT`** | `4xx/5xx`, `noindex` dead stubs, or `<150w` with `0 clicks` & `<20 impressions` | Remove from sitemap; `301` or drop cleanly. |
 | **`CREATE`** | Net-new topic that passes **exact GSC/inventory cannibalization check** AND has Question #2 original proof | **Run SECOND** (after `IMPROVE`) in batches of **5 URLs** (`CREATE-B1`...). |
 | **`KEEP`** | Passes all 7 structural checks with healthy CTR/rankings | Leave untouched. |
 
-**Anti-Cannibalization Gate:** Before approving ANY `CREATE` row, search GSC and `inventory.csv` for the exact target query and significant token stem. If an existing URL already covers that intent, **block the `CREATE`** and route the brief into `IMPROVE` on the existing URL.
+**Anti-Cannibalization Gate:** Before approving ANY `CREATE` row, search GSC and `inventory.csv` for the exact target query and significant token stem. If an existing URL already covers that **intent** (same question, not just shared words: "pricing page examples" and "pricing page teardown" are different intents), **block the `CREATE`** and route the brief to that URL: into `IMPROVE` if it is `KEEP` or `IMPROVE`, into the surviving URL if it is `MERGE`, and after the thaw date if it is `FROZEN_HOLD`.
 
 ### OpenSEO MCP Automation (#19)
 ```text
@@ -73,7 +73,7 @@ Args: {
   ]
 }
 ```
-This automatically loads your latest crawl inventory + active `manage_geo_frozen_pages` locks, detects cannibalization clusters, blocks redundant `CREATE` topics, and outputs RFC-4180 `plan.csv`.
+`generate_action_plan_csv`, `manage_geo_frozen_pages` and `check_content_sameness` are tools in our self-hosted OpenSEO build, not stock OpenSEO; without them, do these steps by hand from GSC and crawler exports. The tool loads your latest crawl inventory + active `manage_geo_frozen_pages` locks, detects cannibalization clusters, blocks redundant `CREATE` topics, and outputs RFC-4180 `plan.csv`.
 
 ---
 
@@ -95,10 +95,10 @@ Every page must pass all 7 checks before shipping:
 4. `<title>` length `<= 60` characters and unique across `inventory.csv`.
 5. `>= 2` contextual inbound internal links (no orphans).
 6. Valid Schema.org JSON-LD (`@graph` referencing canonical `@id`).
-7. Present in `/sitemap.xml` returning `HTTP 200` on publish day (+ ping IndexNow).
+7. Present in `/sitemap.xml` returning `HTTP 200` on publish day (+ ping IndexNow for Bing and Yandex; Google doesn't use IndexNow).
 
 ### Station 4b — Cross-Page Sameness Test (Catches What Single-Page Gates Miss)
-Thirty pages can each pass all 7 checks above yet read like a **swap-the-noun template** (*"Best CRM for Dentists"* vs. *"Best CRM for Plumbers"*). Google's Scaled Content Abuse systems evaluate pages **in comparison to each other**, not in isolation.
+Thirty pages can each pass all 7 checks above yet read like a **swap-the-noun template** (*"Best CRM for Dentists"* vs. *"Best CRM for Plumbers"*). Google's scaled content abuse policy targets many pages made mainly to manipulate rankings, and near-identical templates are the easiest way to look like that, so compare pages with each other, not just one at a time.
 
 Run **OpenSEO MCP `check_content_sameness`** on every batch of 5–25 live URLs or pre-publish drafts:
 ```text
@@ -111,11 +111,11 @@ Args: {
 ```
 - Computes **template-masked 3-gram skeleton similarity** (masking proper nouns, slugs, and numbers into `<ENT>` / `<NUM>`), **4-gram shingle Jaccard**, and **H2/H3 outline similarity**.
 - **`FAIL_TEMPLATE_RISK` (`composite >= 0.72`):** Stop scaling immediately. Merge the cluster into one authoritative category/hub page with distinct primary evidence.
-- **`WARN_SIMILAR_PAGES` (`0.55–0.71`):** Rewrite H2 outlines and inject unique vertical-specific proof before publishing more pages.
+- **`WARN_SIMILAR_PAGES` (`0.55 <= composite < 0.72`):** Rewrite H2 outlines and inject unique vertical-specific proof before publishing more pages.
 
 ### Station 4c — Human Sampling & 60-Day Cooldown
 - Read **1 in every 5 drafts** end-to-end as a human editor. If you wouldn't bookmark it yourself, fix the prompt before running the next batch.
-- Once published, register key test URLs in `manage_geo_frozen_pages` (or `frozen-pages.ts`) and enforce a **60-day edit cooldown** so Google and AI retrieval pipelines can settle and measure true lift.
+- Once published, register key test URLs in `manage_geo_frozen_pages` (or your own frozen-pages list) and enforce a **60-day edit cooldown** so Google and AI retrieval pipelines can settle and measure true lift.
 
 ---
 

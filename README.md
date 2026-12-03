@@ -6,7 +6,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-**11 open-source `SKILL.md` playbooks** (4 tested on a planted-bug site, see [Testing Status](#testing-status)) for **GEO (Generative Engine Optimization)**, **AEO (Answer Engine Optimization)**, **Knowledge Graph Entity Disambiguation**, and **Technical SEO** — built for **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, and **OpenSEO MCP**.
+**11 open-source `SKILL.md` playbooks** (all 11 tested blind on planted-bug sites and sample data, see [Testing Status](#testing-status)) for **GEO (Generative Engine Optimization)**, **AEO (Answer Engine Optimization)**, **Knowledge Graph Entity Disambiguation**, and **Technical SEO** — built for **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, and **OpenSEO MCP**.
 
 Distilled by **Jason Zhu (Yansen Zhu)** from live indie SaaS audits, 4-engine AI Answer Indices, and empirical research at [jasonzhu.ai](https://jasonzhu.ai/en/skills).
 
@@ -69,16 +69,23 @@ cp -r geo-seo-skills/skills/* ~/.claude/skills/
 
 ## Testing Status
 
-On 2026-12-03, four skills were run blind by an AI coding agent (given only the SKILL.md and a URL) against a local 8-page test site with 12 planted entity and crawler problems, then fixed and re-run:
+On 2026-12-03 every skill was run blind by an AI coding agent, given only the SKILL.md and its test material (never the answer key), then fixed and re-run where the fix changed behaviour. Test material: two small local sites with planted problems, sample GA4 / Search Console / content-inventory exports with known answers, and a Reddit thread with rule traps.
 
-| Skill | Planted problems in its scope | v1.0 | v1.1 |
+| Skill | Test | v1.0 | v1.1 |
 | --- | --- | --- | --- |
-| `schema-org-graph-builder` | 7 (`@id` references, duplicate `@id`s, Person/Organization merge, `sameAs` with a DOI, a repo and a dead link) | 7/7 | 7/7, also checks canonicals |
-| `geo-entity-gap-audit` | 9 (the 7 above + `robots.txt` blocking OAI-SearchBot + a firewall 403 to PerplexityBot) | 8/9, missed the firewall block; named OpenSEO tools that do not exist | 9/9 |
-| `robots-ai-crawler-audit` | 2 (the two crawler blocks) | 2/2 | 2/2, probes deep pages too |
-| `aeo-answer-index` | 2 (dataset without creator, without download) | 2/2, but over-flags ordinary data pages | scope note added, not re-run |
+| `schema-org-graph-builder` | 7 planted `@id` / `sameAs` problems | 7/7 | 7/7, also checks canonicals |
+| `geo-entity-gap-audit` | 9 planted problems (the 7 above + 2 crawler blocks) | 8/9, missed a firewall 403; named OpenSEO tools that do not exist | 9/9 |
+| `robots-ai-crawler-audit` | 2 crawler blocks | 2/2 | 2/2, probes deep pages too |
+| `aeo-answer-index` | dataset without creator / download | 2/2, over-flags ordinary data pages | scope note added, not re-run |
+| `llms-txt-validator` | 8 planted llms.txt problems | 8/8 only because the tester read page bodies; as written it missed a soft 404 and a login redirect | catches both as written (re-run) |
+| `technical-seo-crawl-budget` | 7 planted problems | 7/7; claimed ChatGPT Search uses IndexNow | facts corrected, not re-run |
+| `seo-image-chisel` | 10 planted image / prose problems | 9.5/10 (could not judge an empty alt) | informative vs decorative rule added, not re-run |
+| `ga4-chatgpt-ai-traffic` | GA4 source export, answer 327 sessions | wrong: 322 or 357 depending on match mode | 327 / 250 / 36, exact (re-run) |
+| `gsc-genai-branded-halo` | Search Console exports | numbers right; wrong export format, unsourced 5–8x | export format and API limits corrected, not re-run |
+| `seo-content-factory-audit` | 8-URL inventory + 2 planned topics | 9/10 verdicts; no precedence between verdicts | precedence and intent rule added, not re-run |
+| `reddit-ai-visibility-playbook` | thread with rule traps | followed literally it pushed an unrelated product and ignored the AI-content ban | relevance and rules gate added; followed literally it now posts nothing promotional (re-run) |
 
-The other seven skills have **not** been tested this way yet. Steps that need live AI engines or logged-in third-party profiles were not part of the test. The test site is small and built by us, so treat these numbers as a sanity check, not a benchmark. See [CHANGELOG.md](./CHANGELOG.md).
+Steps that need live AI engines or logged-in third-party profiles were not part of the tests. The test material is small and built by us, so treat these numbers as a sanity check, not a benchmark. See [CHANGELOG.md](./CHANGELOG.md).
 
 ---
 
