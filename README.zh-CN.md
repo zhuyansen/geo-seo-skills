@@ -91,7 +91,7 @@ cp -r geo-seo-skills/skills/* ~/.claude/skills/
 ## 配套在线工具与开源数据
 
 - **Web 落地页与完整中文说明**：[jasonzhu.ai/zh/skills](https://jasonzhu.ai/zh/skills)
-- **AI 网站急诊室（26 项实时体检）**：[jasonzhu.ai/zh/go-global/ai-readiness](https://jasonzhu.ai/zh/go-global/ai-readiness)
+- **AI 网站急诊室（28 项实时体检）**：[jasonzhu.ai/zh/go-global/ai-readiness](https://jasonzhu.ai/zh/go-global/ai-readiness)
 - **Jason Zhu GEO 月榜与全量公开 CSV**：[jasonzhu.ai/zh/geo](https://jasonzhu.ai/zh/geo)
 - **实证工作论文与开源数据集**：[jasonzhu.ai/zh/research](https://jasonzhu.ai/zh/research)
 - **安全评级 AI Agent Skills 导航站**：[agentskillshub.top](https://agentskillshub.top)

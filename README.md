@@ -92,7 +92,7 @@ Steps that need live AI engines or logged-in third-party profiles were not part 
 ## Live Companion Tools & Open Data
 
 - **Web Showcase & Guides**: [jasonzhu.ai/en/skills](https://jasonzhu.ai/en/skills) (中文版: [jasonzhu.ai/zh/skills](https://jasonzhu.ai/zh/skills))
-- **26-Check Live AI Readiness Scanner**: [jasonzhu.ai/en/go-global/ai-readiness](https://jasonzhu.ai/en/go-global/ai-readiness)
+- **28-Check Live AI Readiness Scanner**: [jasonzhu.ai/en/go-global/ai-readiness](https://jasonzhu.ai/en/go-global/ai-readiness)
 - **Monthly 4-Engine AI Answer Indices (CC BY 4.0 CSVs)**: [jasonzhu.ai/en/geo](https://jasonzhu.ai/en/geo)
 - **Empirical Working Papers & Datasets**: [jasonzhu.ai/en/research](https://jasonzhu.ai/en/research)
 - **Security-Graded Agent Skills Directory**: [agentskillshub.top](https://agentskillshub.top)
