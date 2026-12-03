@@ -1,0 +1,23 @@
+{
+  "name": "geo-seo-skills",
+  "description": "11 open-source GEO, AEO, Knowledge Graph, and Technical SEO Agent Skills (SKILL.md) for Claude Code, Cursor, and Codex by Jason Zhu (jasonzhu.ai).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Jason Zhu (Yansen Zhu)",
+    "url": "https://jasonzhu.ai"
+  },
+  "homepage": "https://jasonzhu.ai/en/skills",
+  "repository": "https://github.com/zhuyansen/geo-seo-skills",
+  "license": "MIT",
+  "keywords": [
+    "geo",
+    "seo",
+    "aeo",
+    "knowledge-graph",
+    "llms-txt",
+    "schema-org",
+    "agent-skills",
+    "claude-code"
+  ],
+  "skills": "./skills"
+}

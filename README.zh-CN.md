@@ -1,0 +1,81 @@
+# 开源 GEO / SEO Agent Skills 技能库（`SKILL.md`）
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](./LICENSE)
+[![Skills](https://img.shields.io/badge/Skills-11-blue.svg)](#收录技能清单)
+[![Web Showcase](https://img.shields.io/badge/在线指南-jasonzhu.ai%2Fzh%2Fskills-111827.svg)](https://jasonzhu.ai/zh/skills)
+
+[English](./README.md) | 简体中文
+
+由 **Jason Zhu（祝彦森）** 基于真实出海 SaaS 站点实测、4 引擎 AI 推荐月榜与 OpenSEO MCP 工作流沉淀的 **11 套 MIT 开源 `SKILL.md` 实战规范**，开箱适配 **Claude Code**、**Cursor**、**Codex CLI** 与 **Windsurf**。
+
+覆盖：知识图谱实体缺口诊断、`llms.txt` 校验、AI 爬虫 `robots.txt` 审计、Schema.org `@graph`、多引擎 AEO 推荐月榜、GA4 ChatGPT 流量归因、GSC 品牌词光环效应、Reddit GEO、技术 SEO 抓取预算与图片 SEO 剪枝。
+
+---
+
+## 快速安装
+
+### 方式一：使用 `skills` CLI 一键安装（推荐）
+
+```bash
+# 安装全部 11 套 GEO / SEO Skills
+npx skills add zhuyansen/geo-seo-skills
+
+# 或只安装单个 Skill
+npx skills add zhuyansen/geo-seo-skills --skill geo-entity-gap-audit
+```
+
+### 方式二：Claude Code 插件市场安装
+
+```text
+/plugin marketplace add zhuyansen/geo-seo-skills
+/plugin install geo-seo-skills@jasonzhu-geo-seo-skills
+```
+
+### 方式三：单条 `curl` 命令安装到 `.claude/skills`
+
+```bash
+mkdir -p .claude/skills/geo-entity-gap-audit && \
+  curl -fsSL https://jasonzhu.ai/skills/geo-entity-gap-audit/skill.md \
+  -o .claude/skills/geo-entity-gap-audit/SKILL.md
+```
+
+### 方式四：克隆到本地
+
+```bash
+git clone https://github.com/zhuyansen/geo-seo-skills.git
+cp -r geo-seo-skills/skills/* ~/.claude/skills/
+```
+
+---
+
+## 收录技能清单（11 套）
+
+| Skill | 分类 | 解决什么问题 | 在线文档 / Raw |
+| --- | --- | --- | --- |
+| [`geo-entity-gap-audit`](./skills/geo-entity-gap-audit/SKILL.md) | 实体 SEO 与知识图谱 | 系统排查 Google Knowledge Graph、Wikidata、Schema.org JSON-LD 与 AI 搜索引擎对品牌/创始人的实体识别缺口，自动生成精确的 Entity Home 与 sameAs 修复方案。 | [中文指南](https://jasonzhu.ai/zh/skills/geo-entity-gap-audit) · [Raw](https://jasonzhu.ai/skills/geo-entity-gap-audit/skill.md) |
+| [`aeo-answer-index`](./skills/aeo-answer-index/SKILL.md) | AEO 答案引擎优化 | 设计、运行并发布可复现的多引擎 AI 推荐月榜（ChatGPT / Perplexity / Gemini / Claude），自带 Schema.org Dataset 结构化数据、CC BY 4.0 原始 CSV 与买方实证方法论。 | [中文指南](https://jasonzhu.ai/zh/skills/aeo-answer-index) · [Raw](https://jasonzhu.ai/skills/aeo-answer-index/skill.md) |
+| [`gsc-genai-branded-halo`](./skills/gsc-genai-branded-halo/SKILL.md) | AI 搜索归因与数据分析 | 结合 Google Search Console 官方 brandedClassification API、GSC Generative AI 导出 CSV 与 GA4 ChatGPT/Perplexity 自然流量正则，精确衡量 AI 推荐带来的品牌搜索增长。 | [中文指南](https://jasonzhu.ai/zh/skills/gsc-genai-branded-halo) · [Raw](https://jasonzhu.ai/skills/gsc-genai-branded-halo/skill.md) |
+| [`seo-image-chisel`](./skills/seo-image-chisel/SKILL.md) | 内容剪枝与图片 SEO | 彻底干掉 AI 废话与装饰性配图：强制使用真实截图、确定性 SVG 数据图、<=220KB WebP、80–160 字符描述性 alt 与高信息密度 RAG 段落结构。 | [中文指南](https://jasonzhu.ai/zh/skills/seo-image-chisel) · [Raw](https://jasonzhu.ai/skills/seo-image-chisel/skill.md) |
+| [`llms-txt-validator`](./skills/llms-txt-validator/SKILL.md) | AI Agent 协议与发现 | 生成并校验规范的 /llms.txt、/llms-full.txt、RFC 8288 Link 响应头与 Markdown 镜像（.md），让 ChatGPT、Claude 与编码 Agent 高信噪比读取全站核心页面。 | [中文指南](https://jasonzhu.ai/zh/skills/llms-txt-validator) · [Raw](https://jasonzhu.ai/skills/llms-txt-validator/skill.md) |
+| [`robots-ai-crawler-audit`](./skills/robots-ai-crawler-audit/SKILL.md) | AI 爬虫与 robots.txt 审计 | 精准区分 AI 搜索抓取爬虫（OAI-SearchBot / PerplexityBot / Claude-SearchBot）与模型训练爬虫（GPTBot / ClaudeBot），排查 Cloudflare WAF 误拦截并输出标准 robots.txt。 | [中文指南](https://jasonzhu.ai/zh/skills/robots-ai-crawler-audit) · [Raw](https://jasonzhu.ai/skills/robots-ai-crawler-audit/skill.md) |
+| [`schema-org-graph-builder`](./skills/schema-org-graph-builder/SKILL.md) | 结构化数据与 JSON-LD 图谱 | 用稳定 @id 锚点构建互联的 Schema.org @graph JSON-LD（WebSite / Organization / Person / SoftwareApplication / Article / Dataset），杜绝孤立节点与 sameAs 污染。 | [中文指南](https://jasonzhu.ai/zh/skills/schema-org-graph-builder) · [Raw](https://jasonzhu.ai/skills/schema-org-graph-builder/skill.md) |
+| [`ga4-chatgpt-ai-traffic`](./skills/ga4-chatgpt-ai-traffic/SKILL.md) | AI 流量归因与 GA4 实战 | 在 GA4 中配置专属 AI Search 渠道分组、维护完整的 ChatGPT / Perplexity / Claude / Gemini 引荐正则，并对比 AI 流量与传统自然搜索的真实转化率。 | [中文指南](https://jasonzhu.ai/zh/skills/ga4-chatgpt-ai-traffic) · [Raw](https://jasonzhu.ai/skills/ga4-chatgpt-ai-traffic/skill.md) |
+| [`reddit-ai-visibility-playbook`](./skills/reddit-ai-visibility-playbook/SKILL.md) | 站外共现与 Reddit GEO | 通过零垃圾广告、防封号的 Reddit 真实参与赢得 Google AI Overviews、ChatGPT 与 Perplexity 的高频引用：高权帖子发现、数据先行回复、创始人透明披露与引用监测。 | [中文指南](https://jasonzhu.ai/zh/skills/reddit-ai-visibility-playbook) · [Raw](https://jasonzhu.ai/skills/reddit-ai-visibility-playbook/skill.md) |
+| [`technical-seo-crawl-budget`](./skills/technical-seo-crawl-budget/SKILL.md) | 技术 SEO 与抓取预算工程 | 排查程序化与多语言 SaaS 站点最致命的隐性技术 SEO 坑：未翻译双语页规范冲突、预览域名泄漏、sitemap 回归与零曝光抓取黑洞。 | [中文指南](https://jasonzhu.ai/zh/skills/technical-seo-crawl-budget) · [Raw](https://jasonzhu.ai/skills/technical-seo-crawl-budget/skill.md) |
+| [`seo-content-factory-audit`](./skills/seo-content-factory-audit/SKILL.md) | AI 内容流水线与 GEO 质检 | 把 Gemini 4 Neon / Claude Code + OpenSEO MCP 改造成反自相残杀的 SEO & GEO 内容流水线：包含 brief.md 原创证据清单、确定性 plan.csv 五态裁决、冻结页 60 天冷却护栏、单页 7 项门禁与跨页 Sameness Test 防批量内容惩罚。 | [中文指南](https://jasonzhu.ai/zh/skills/seo-content-factory-audit) · [Raw](https://jasonzhu.ai/skills/seo-content-factory-audit/skill.md) |
+
+---
+
+## 配套在线工具与开源数据
+
+- **Web 落地页与完整中文说明**：[jasonzhu.ai/zh/skills](https://jasonzhu.ai/zh/skills)
+- **AI 网站急诊室（26 项实时体检）**：[jasonzhu.ai/zh/go-global/ai-readiness](https://jasonzhu.ai/zh/go-global/ai-readiness)
+- **Jason Zhu GEO 月榜与全量公开 CSV**：[jasonzhu.ai/zh/geo](https://jasonzhu.ai/zh/geo)
+- **实证工作论文与开源数据集**：[jasonzhu.ai/zh/research](https://jasonzhu.ai/zh/research)
+- **安全评级 AI Agent Skills 导航站**：[agentskillshub.top](https://agentskillshub.top)
+
+---
+
+## 开源协议
+
+MIT © 2026 [Jason Zhu（祝彦森）](https://jasonzhu.ai)
