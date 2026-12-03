@@ -6,7 +6,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-**11 open-source, production-tested `SKILL.md` playbooks** for **GEO (Generative Engine Optimization)**, **AEO (Answer Engine Optimization)**, **Knowledge Graph Entity Disambiguation**, and **Technical SEO** — built for **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, and **OpenSEO MCP**.
+**11 open-source `SKILL.md` playbooks** (4 tested on a planted-bug site, see [Testing Status](#testing-status)) for **GEO (Generative Engine Optimization)**, **AEO (Answer Engine Optimization)**, **Knowledge Graph Entity Disambiguation**, and **Technical SEO** — built for **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, and **OpenSEO MCP**.
 
 Distilled by **Jason Zhu (Yansen Zhu)** from live indie SaaS audits, 4-engine AI Answer Indices, and empirical research at [jasonzhu.ai](https://jasonzhu.ai/en/skills).
 
@@ -64,6 +64,21 @@ cp -r geo-seo-skills/skills/* ~/.claude/skills/
 | [`reddit-ai-visibility-playbook`](./skills/reddit-ai-visibility-playbook/SKILL.md) | Off-Site Co-Citation & GEO | Earn authentic, ban-proof Reddit mentions that Google AI Overviews, ChatGPT, and Perplexity repeatedly cite: thread discovery, evidence-first replies, founder disclosure, and citation monitoring. | [Web Guide](https://jasonzhu.ai/en/skills/reddit-ai-visibility-playbook) · [Raw](https://jasonzhu.ai/skills/reddit-ai-visibility-playbook/skill.md) |
 | [`technical-seo-crawl-budget`](./skills/technical-seo-crawl-budget/SKILL.md) | Technical SEO Engineering | Catch the silent technical SEO bugs that kill programmatic and multilingual SaaS sites: untranslated hreflang cannibalization, preview-domain leaks, sitemap regressions, and zero-impression crawl traps. | [Web Guide](https://jasonzhu.ai/en/skills/technical-seo-crawl-budget) · [Raw](https://jasonzhu.ai/skills/technical-seo-crawl-budget/skill.md) |
 | [`seo-content-factory-audit`](./skills/seo-content-factory-audit/SKILL.md) | AI Content Factory & GEO Ops | Turn Gemini 4 Neon, Claude Code, or Codex + OpenSEO MCP into an anti-cannibalization SEO & GEO content factory: brief.md proof inventory, deterministic plan.csv verdicts (KEEP/IMPROVE/MERGE/CREATE/CUT/FROZEN_HOLD), 7-check gate, Cross-Page Sameness Test, and 60-day edit cooldown. | [Web Guide](https://jasonzhu.ai/en/skills/seo-content-factory-audit) · [Raw](https://jasonzhu.ai/skills/seo-content-factory-audit/skill.md) |
+
+---
+
+## Testing Status
+
+On 2026-12-03, four skills were run blind by an AI coding agent (given only the SKILL.md and a URL) against a local 8-page test site with 12 planted entity and crawler problems, then fixed and re-run:
+
+| Skill | Planted problems in its scope | v1.0 | v1.1 |
+| --- | --- | --- | --- |
+| `schema-org-graph-builder` | 7 (`@id` references, duplicate `@id`s, Person/Organization merge, `sameAs` with a DOI, a repo and a dead link) | 7/7 | 7/7, also checks canonicals |
+| `geo-entity-gap-audit` | 9 (the 7 above + `robots.txt` blocking OAI-SearchBot + a firewall 403 to PerplexityBot) | 8/9, missed the firewall block; named OpenSEO tools that do not exist | 9/9 |
+| `robots-ai-crawler-audit` | 2 (the two crawler blocks) | 2/2 | 2/2, probes deep pages too |
+| `aeo-answer-index` | 2 (dataset without creator, without download) | 2/2, but over-flags ordinary data pages | scope note added, not re-run |
+
+The other seven skills have **not** been tested this way yet. Steps that need live AI engines or logged-in third-party profiles were not part of the test. The test site is small and built by us, so treat these numbers as a sanity check, not a benchmark. See [CHANGELOG.md](./CHANGELOG.md).
 
 ---
 

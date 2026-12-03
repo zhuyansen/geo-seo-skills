@@ -1,7 +1,7 @@
 ---
 name: aeo-answer-index
 description: Build a reproducible monthly AI Answer Index across ChatGPT, Perplexity, Gemini, and Claude. Produces prompt panels, normalized scoring scripts, CSV exports, and Schema.org Dataset landing pages that earn natural backlinks and B2B leads.
-version: 1.0.0
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -41,7 +41,7 @@ Structure the page for both human B2B buyers and RAG retrieval:
 2. **Interactive / Sortable Leaderboard Table:** Brand, Overall Visibility %, Top-Pick Rate %, Per-Engine Breakdown, Empirical Reality Delta.
 3. **Source Domain Citation Breakdown:** Which third-party domains (docs, Reddit, benchmarks, review sites) actually fed the AI answers.
 4. **Methodology & Raw CSV Download:** Exact prompt list, capture date, model versions, CC BY 4.0 license.
-5. **Conversion Bridge:** Directly above the fold and below the table, place a contextual *"Run Your Free AEO & Entity Gap Audit"* CTA so SaaS teams checking their rank convert into pipeline.
+5. **Conversion Bridge:** Directly below the leaderboard table, place a contextual *"Run Your Free AEO & Entity Gap Audit"* CTA so SaaS teams checking their rank convert into pipeline.
 
 ### 4. Ship Valid `Dataset` + `BreadcrumbList` JSON-LD
-Ensure `Dataset.creator` references your canonical `@id` (`Person` or `Organization`), `datePublished` / `dateModified` match the latest wave, and `distribution[0].contentUrl` returns HTTP 200 `text/csv`.
+These Dataset checks apply to any data page you publish (the rest of section 3 is specific to an Answer Index): ensure `Dataset.creator` references your canonical `@id` (`Person` or `Organization`), `datePublished` / `dateModified` match the latest wave, `distribution.contentUrl` (a single `DataDownload`, or the first in a list) returns HTTP 200 `text/csv`, and a DOI, if you have one, is in `Dataset.identifier`.

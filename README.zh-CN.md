@@ -6,7 +6,7 @@
 
 [English](./README.md) | 简体中文
 
-由 **Jason Zhu（祝彦森）** 基于真实出海 SaaS 站点实测、4 引擎 AI 推荐月榜与 OpenSEO MCP 工作流沉淀的 **11 套 MIT 开源 `SKILL.md` 实战规范**，开箱适配 **Claude Code**、**Cursor**、**Codex CLI** 与 **Windsurf**。
+由 **Jason Zhu（祝彦森）** 基于真实出海 SaaS 站点的做法、4 引擎 AI 推荐月榜与 OpenSEO MCP 工作流沉淀的 **11 套 MIT 开源 `SKILL.md` 实战规范**（其中 4 套在埋了问题的测试站上实测过，见[实测情况](#实测情况)），开箱适配 **Claude Code**、**Cursor**、**Codex CLI** 与 **Windsurf**。
 
 覆盖：知识图谱实体缺口诊断、`llms.txt` 校验、AI 爬虫 `robots.txt` 审计、Schema.org `@graph`、多引擎 AEO 推荐月榜、GA4 ChatGPT 流量归因、GSC 品牌词光环效应、Reddit GEO、技术 SEO 抓取预算与图片 SEO 剪枝。
 
@@ -63,6 +63,21 @@ cp -r geo-seo-skills/skills/* ~/.claude/skills/
 | [`reddit-ai-visibility-playbook`](./skills/reddit-ai-visibility-playbook/SKILL.md) | 站外共现与 Reddit GEO | 通过零垃圾广告、防封号的 Reddit 真实参与赢得 Google AI Overviews、ChatGPT 与 Perplexity 的高频引用：高权帖子发现、数据先行回复、创始人透明披露与引用监测。 | [中文指南](https://jasonzhu.ai/zh/skills/reddit-ai-visibility-playbook) · [Raw](https://jasonzhu.ai/skills/reddit-ai-visibility-playbook/skill.md) |
 | [`technical-seo-crawl-budget`](./skills/technical-seo-crawl-budget/SKILL.md) | 技术 SEO 与抓取预算工程 | 排查程序化与多语言 SaaS 站点最致命的隐性技术 SEO 坑：未翻译双语页规范冲突、预览域名泄漏、sitemap 回归与零曝光抓取黑洞。 | [中文指南](https://jasonzhu.ai/zh/skills/technical-seo-crawl-budget) · [Raw](https://jasonzhu.ai/skills/technical-seo-crawl-budget/skill.md) |
 | [`seo-content-factory-audit`](./skills/seo-content-factory-audit/SKILL.md) | AI 内容流水线与 GEO 质检 | 把 Gemini 4 Neon / Claude Code + OpenSEO MCP 改造成反自相残杀的 SEO & GEO 内容流水线：包含 brief.md 原创证据清单、确定性 plan.csv 五态裁决、冻结页 60 天冷却护栏、单页 7 项门禁与跨页 Sameness Test 防批量内容惩罚。 | [中文指南](https://jasonzhu.ai/zh/skills/seo-content-factory-audit) · [Raw](https://jasonzhu.ai/skills/seo-content-factory-audit/skill.md) |
+
+---
+
+## 实测情况
+
+2026-12-03，我们在本地搭了一个 8 页的测试站，故意埋了 12 处实体和爬虫问题，让 AI 编程 agent 只拿 `SKILL.md` 和网址去跑（不给答案），修完再重跑一遍：
+
+| Skill | 范围内埋的问题 | 1.0 版 | 1.1 版 |
+| --- | --- | --- | --- |
+| `schema-org-graph-builder` | 7 处（`@id` 引用断了、同一实体两个 `@id`、人和公司共用 `@id`、`sameAs` 里放了 DOI、代码仓库和死链） | 7/7 | 7/7，并开始查 canonical |
+| `geo-entity-gap-audit` | 9 处（上面 7 处 + `robots.txt` 拦了 OAI-SearchBot + 防火墙对 PerplexityBot 返回 403） | 8/9，漏了防火墙拦截；写了不存在的 OpenSEO 工具名 | 9/9 |
+| `robots-ai-crawler-audit` | 2 处（两处爬虫拦截） | 2/2 | 2/2，也查深层页面 |
+| `aeo-answer-index` | 2 处（数据集缺作者、缺下载） | 2/2，但查普通数据页会多挑错 | 加了适用范围说明，未重测 |
+
+另外 7 个 skill **还没有**这样测过。需要真去问 AI、或要登录第三方平台的步骤不在这次测试里。测试站是我们自己搭的、样本小，数字只当自检，不当基准。改动见 [CHANGELOG.md](./CHANGELOG.md)。
 
 ---
 

@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Open-source GEO, AEO, Knowledge Graph & Technical SEO Agent Skills by Jason Zhu (jasonzhu.ai).",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "geo-seo-skills",
       "source": "./",
-      "description": "11 production-tested GEO, AEO, entity disambiguation, llms.txt, AI crawler, Schema.org @graph, GA4 ChatGPT traffic & technical SEO SKILL.md playbooks.",
-      "version": "1.0.0",
+      "description": "11 GEO, AEO, entity disambiguation, llms.txt, AI crawler, Schema.org @graph, GA4 ChatGPT traffic & technical SEO SKILL.md playbooks.",
+      "version": "1.1.0",
       "author": {
         "name": "Jason Zhu (Yansen Zhu)",
         "url": "https://jasonzhu.ai"
