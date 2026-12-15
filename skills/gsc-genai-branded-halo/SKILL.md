@@ -1,7 +1,7 @@
 ---
 name: gsc-genai-branded-halo
 description: Measure AI search attribution without vanity metrics by combining Google Search Console native brandedClassification, the Search Console Generative AI performance report, and GA4 AI referral channel groups.
-version: 1.2.0
+version: 1.2.1
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -15,9 +15,9 @@ Most AI search traffic does **not** arrive via a clean referrer click—users re
 ### Layer 1: Direct AI Organic Referrals in GA4
 Create a custom GA4 Channel Group (or Explore free-form segment) matching `Session source` via regex:
 ```regex
-^(.*\.)?(chatgpt\.com|chat\.openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|edgeservices\.bing\.com|you\.com|phind\.com|meta\.ai|deepseek\.com|grok\.com)$
+^(.*\.)?(chatgpt\.com|chat\.openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|edgeservices\.bing\.com|you\.com|phind\.com|meta\.ai|deepseek\.com|grok\.com|doubao\.com|yuanbao\.tencent\.com)$
 ```
-(Anchored because GA4's "matches regex" must match the whole value; same list as the ga4-chatgpt-ai-traffic skill.)
+(Anchored because GA4's "matches regex" must match the whole value; same list as the ga4-chatgpt-ai-traffic skill.) Treat this layer as a floor: AI clicks that arrive with no referrer and no tag land in Direct and never match (see ga4-chatgpt-ai-traffic, Step 5).
 Rules:
 - Exclude paid media (`Medium` does not match `.*(cpc|ppc|paid|display|cpm|affiliate|sponsored).*`) so paid placements do not contaminate organic AI traffic.
 - Track **engaged sessions**, **landing page**, and **key events (demo/signup/checkout)**—not raw pageviews. AI referral sessions are usually low volume; compare their conversion rate with organic on your own data.

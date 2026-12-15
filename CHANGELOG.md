@@ -1,6 +1,9 @@
 # Changelog
 
-## 1.2.0 — 2026-12-03
+## 2026-12-15 — ga4-chatgpt-ai-traffic 1.2.0, gsc-genai-branded-halo 1.2.1
+
+- **ga4-chatgpt-ai-traffic**: the source regex adds `doubao.com` and `yuanbao.tencent.com` (both seen as plain Referral in our own GA4 property, as was `l.meta.ai`); notes GA4's built-in AI Assistant channel (May 2026), its `ai-assistant` medium, and how to compare it with the custom channel; new Step 5 "Size the AI Clicks Hiding in Direct": which assistant clicks arrive with no referrer and no tag in Andre Alpar's controlled test (Search Engine Journal, 2026-12-14: 18 of 24 combinations filed as Direct), report the channel as a floor with no correction factor, and log the `Sec-Fetch-Site` request header at the server or edge to split Direct by each session's first page view, with its limits (not AI-specific, missing means unknown, app clicks arrive as `none`, never bake the value into cached HTML). The old Step 5 is now Step 6. Run blind on an extended GA4 export (see the README's Testing Status); the tester's eleven wording notes were fixed the same day without another run.
+- **gsc-genai-branded-halo**: Layer 1 uses the same extended regex and says the layer is a floor.
 
 The four skills that 1.1.0 fixed without a re-run were run blind again, fixed, and run once more (scores in the README's Testing Status).
 
